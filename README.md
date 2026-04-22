@@ -1,0 +1,115 @@
+# AutoStream – Social-to-Lead Agentic Workflow
+
+A conversational AI agent built for AutoStream, a fictional SaaS product for automated video editing. The agent handles product queries, detects when a user is ready to sign up, and captures their details through a structured flow.
+
+Built as part of the ServiceHive Machine Learning Intern assignment.
+
+---
+
+## How to Run Locally
+
+**1. Clone the repo**
+```bash
+git clone https://github.com/YOUR_USERNAME/autostream-agent.git
+cd autostream-agent
+```
+
+**2. Create a virtual environment**
+```bash
+python -m venv venv
+source venv/bin/activate       # Mac/Linux
+venv\Scripts\activate          # Windows
+```
+
+**3. Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+
+**4. Add your API key**
+```bash
+cp .env.example .env
+```
+Open `.env` and paste your Groq API key. You can get one free at https://console.groq.com.
+
+**5. Start the agent**
+```bash
+python app.py
+```
+
+---
+
+## Sample Conversation
+
+```
+You: Hi
+Bot: Hi! Welcome to AutoStream. I can help you with pricing, features, or getting started.
+
+You: What plans do you offer?
+Bot: AutoStream has two plans:
+     Basic – $29/month: 10 videos/month, 720p resolution
+     Pro – $79/month: Unlimited videos, 4K, AI captions included
+
+You: I want to try the Pro plan for my YouTube channel
+Bot: That's great! Let me collect a few quick details. What's your full name?
+
+You: Rahul Sharma
+Bot: Got it! What's your email address?
+
+You: rahul@example.com
+Bot: Which platform do you mainly create content on?
+
+You: YouTube
+Bot: You're all set, Rahul Sharma! Our team will reach out to you soon.
+
+Lead captured successfully: Rahul Sharma, rahul@example.com, Youtube
+```
+
+---
+
+## Architecture
+
+The agent is built using **LangGraph** with **Groq (Llama3-8b)** as the LLM.
+
+I chose LangGraph because it lets you define the agent as an explicit state machine with typed nodes and conditional edges. This makes the conversation flow predictable and easy to debug — especially important for a lead capture workflow where order matters (name → email → platform must happen in sequence). Unlike just chaining LLM calls, LangGraph gives you full control over when tools fire and how state evolves across turns.
+
+State is managed through a `TypedDict` called `AgentState` that holds the full message history, current intent, lead mode flag, and all collected lead fields. This state object is passed into the graph on every turn and updated by whichever node handles the message. Because the entire history is in state, the agent remembers everything across 5–6+ turns without any external memory store.
+
+The knowledge base is a local JSON file. On each product query, the relevant content is injected into the LLM's system prompt, which is a lightweight form of RAG that works well for a small, structured knowledge base like this one.
+
+The `mock_lead_capture` function is wrapped as a LangChain tool and is only called inside `lead_collection_node` after all three fields are confirmed — so there's no risk of it firing early.
+
+---
+
+## WhatsApp Integration
+
+To connect this agent to WhatsApp, I would use the Twilio WhatsApp API with a webhook-based setup.
+
+The flow would work like this: when a user sends a WhatsApp message, Twilio forwards it as a POST request to a backend server (built with FastAPI or Flask). The server extracts the message and user ID, retrieves that user's `AgentState` from a Redis store, passes the message to `agent_reply()`, gets the response, saves the updated state back to Redis, and sends the reply through the Twilio API back to the user.
+
+```
+User (WhatsApp)
+     ↓
+Twilio Webhook → POST /webhook
+     ↓
+FastAPI Server
+     ↓ load state from Redis (keyed by phone number)
+agent_reply(user_input)
+     ↓ save updated state to Redis
+Twilio API → User (WhatsApp)
+```
+
+Using Redis for state storage means each user's conversation persists across server restarts and the system can handle multiple users simultaneously.
+
+---
+
+## Tech Stack
+
+| Layer | Tool |
+|---|---|
+| Language | Python 3.9+ |
+| LLM | Groq – Llama3-8b-8192 |
+| Agent Framework | LangGraph + LangChain |
+| State Management | LangGraph StateGraph (TypedDict) |
+| Knowledge Base | Local JSON (injected as RAG context) |
+| Tool Execution | LangChain `@tool` decorator |

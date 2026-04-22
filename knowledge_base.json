@@ -1,0 +1,24 @@
+{
+  "plans": {
+    "basic": {
+      "price": "$29/month",
+      "videos": "10 videos/month",
+      "resolution": "720p"
+    },
+    "pro": {
+      "price": "$79/month",
+      "videos": "Unlimited videos",
+      "resolution": "4K",
+      "features": ["AI captions", "Priority rendering", "Advanced analytics"]
+    }
+  },
+  "policies": {
+    "refund": "No refunds after 7 days of purchase",
+    "support": "24/7 support available only on Pro plan; Basic plan users get email support with 48-hour response time"
+  },
+  "faqs": {
+    "trial": "We offer a 7-day free trial for the Pro plan. No credit card required.",
+    "cancel": "You can cancel your subscription at any time from your account dashboard.",
+    "upgrade": "You can upgrade from Basic to Pro at any time. The price difference will be prorated."
+  }
+}
