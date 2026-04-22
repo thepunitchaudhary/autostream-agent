@@ -43,26 +43,43 @@ python app.py
 
 ```
 You: Hi
-Bot: Hi! Welcome to AutoStream. I can help you with pricing, features, or getting started.
+Bot: Hi! Welcome to AutoStream. I can help you with pricing, features, or getting started. What would you like to know?
 
 You: What plans do you offer?
-Bot: AutoStream has two plans:
-     Basic – $29/month: 10 videos/month, 720p resolution
-     Pro – $79/month: Unlimited videos, 4K, AI captions included
+Bot: We have two plans: 
 
-You: I want to try the Pro plan for my YouTube channel
-Bot: That's great! Let me collect a few quick details. What's your full name?
+1. Basic Plan: $29/month, 10 videos/month, 720p resolution
+2. Pro Plan: $79/month, Unlimited videos, 4K resolution, with additional features like AI captions, Priority rendering, and Advanced analytics.
 
-You: Rahul Sharma
+Which one sounds interesting to you?
+
+You: I want to try the pro plan for my youtube channel
+Bot: That's great! I'd love to get you started. Let me collect a few quick details.
+
+What's your full name?
+
+You: Punit
 Bot: Got it! What's your email address?
 
-You: rahul@example.com
-Bot: Which platform do you mainly create content on?
+You: punit@gmail.com
+Bot: Which platform do you mainly create content on? (e.g. YouTube, Instagram, TikTok)
 
-You: YouTube
-Bot: You're all set, Rahul Sharma! Our team will reach out to you soon.
+You: Youtube
 
-Lead captured successfully: Rahul Sharma, rahul@example.com, Youtube
+Lead captured successfully: Punit, punit@gmail.com, Youtube
+
+Bot: You're all set, Punit! Our team will reach out to you soon.
+
+Let me know if you have any other questions about AutoStream.
+
+You: Thanks
+Bot: Could you rephrase that? I can help with pricing, features, or signing up for AutoStream.
+
+You: Bye
+Bot: Could you rephrase that? I can help with pricing, features, or signing up for AutoStream.
+
+You: 
+Goodbye!
 ```
 
 ---
