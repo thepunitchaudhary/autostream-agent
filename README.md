@@ -125,7 +125,7 @@ Using Redis for state storage means each user's conversation persists across ser
 | Layer | Tool |
 |---|---|
 | Language | Python 3.9+ |
-| LLM | Groq – Llama3-8b-8192 |
+| LLM | Groq – llama-3.3-70b-versatile |
 | Agent Framework | LangGraph + LangChain |
 | State Management | LangGraph StateGraph (TypedDict) |
 | Knowledge Base | Local JSON (injected as RAG context) |
